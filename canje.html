@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎁 Un regalo para Rocío</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(135deg,#fff4f7,#f7f1ff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:#29232b}
+.card{width:min(520px,100%);background:#fff;border-radius:28px;padding:34px 28px;box-shadow:0 18px 55px rgba(50,30,60,.14);text-align:center}
+.badge{display:inline-block;padding:7px 12px;border-radius:999px;background:#f7e7ef;font-size:13px;font-weight:700}
+h1{font-size:32px;margin:18px 0 8px} p{line-height:1.55;color:#665c66}
+.amount{font-size:48px;font-weight:800;margin:18px 0 6px}
+.from{font-weight:650}
+.form{margin-top:24px;text-align:left}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input{width:100%;padding:14px 15px;border:1px solid #ddd2df;border-radius:13px;font-size:16px}
+button{width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;background:#222;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.note{font-size:12px;margin-top:18px;color:#8a7f89}
+.success{display:none;margin-top:20px;padding:18px;border-radius:16px;background:#f1faef;text-align:left}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="badge">🎁 VALE REGALO</div>
+<h1>Rocío, tenés un regalo</h1>
+<p>Un regalo de cumpleaños de parte de <span class="from">Noelia Diaz</span> ❤️</p>
+<div class="amount">$100.000</div>
+<p>Completá tu CBU, CVU o Alias para que Noelia pueda realizar la transferencia.</p>
+
+<div class="form">
+<label for="alias">CBU, CVU o Alias</label>
+<input id="alias" autocomplete="off" placeholder="Ej.: mi.alias o 000000..." />
+<button onclick="claim()">🎉 Reclamar mi regalo</button>
+</div>
+
+<div id="success" class="success">
+<strong>¡Voucher identificado correctamente!</strong>
+<p style="margin-bottom:0">Código: <b>REGALO-ROCIO-100000-254C5C2D</b><br>
+La transferencia todavía debe ser confirmada por Noelia. No ingreses claves, contraseñas ni códigos de seguridad.</p>
+</div>
+
+<div class="note">Voucher único · Código 254C5C2D</div>
+</main>
+<script>
+function claim(){
+  const v=document.getElementById('alias').value.trim();
+  if(!v){alert('Ingresá tu CBU, CVU o Alias.');return;}
+  document.getElementById('success').style.display='block';
+}
+</script>
+</body>
+</html>
